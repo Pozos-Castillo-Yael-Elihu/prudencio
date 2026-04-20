@@ -1,0 +1,64 @@
+# Dependencias de desarrollo y testing para Prudencio
+# Este archivo incluye herramientas para linting, formato, pruebas, cobertura, hooks y utilidades de desarrollo.
+# Instala con: pip install -r requirements/dev.txt
+
+# -------------------------
+# Linting y Formato de Código
+# -------------------------
+flake8==6.1.0           # Linter para Python, detecta errores de estilo y sintaxis
+black==23.7.0           # Formateador automático de código Python
+mypy==1.5.1             # Comprobador de tipos estáticos para Python
+
+# -------------------------
+# Testing y Cobertura
+# -------------------------
+pytest==7.4.0           # Framework de testing principal
+pytest-asyncio==0.21.0  # Soporte para pruebas asíncronas con pytest
+pytest-cov==4.1.0       # Plugin para medir cobertura de código en pytest
+httpx==0.27.0           # Cliente HTTP para pruebas de endpoints y APIs
+
+# -------------------------
+# Pre-commit y Calidad de Código
+# -------------------------
+pre-commit==3.7.0           # Framework para hooks pre-commit (ver .pre-commit-config.yaml)
+isort==5.12.0               # Ordena automáticamente los imports en los archivos Python
+
+# -------------------------
+# Herramientas de Análisis y Utilidades
+# -------------------------
+bandit==1.7.5               # Analizador de seguridad para detectar vulnerabilidades en el código Python
+pylint==2.17.5              # Linter adicional, configurable y muy detallado
+coverage==7.3.2             # Herramienta para medir cobertura de pruebas (CLI)
+types-requests==2.31.0.10   # Tipos para la librería requests (útil para mypy)
+types-Pillow==10.0.0.3      # Tipos para la librería Pillow (útil para mypy)
+ipython==8.15.0             # Consola interactiva avanzada para desarrollo y debugging
+pytest-mock==3.11.1         # Utilidades de mocking para pytest
+pytest-xdist==3.3.1         # Ejecución de pruebas en paralelo para acelerar el testing
+
+# -------------------------
+# Debugging y Profiling
+# -------------------------
+pdb++==0.10.3               # Debugger mejorado para Python
+memory-profiler==0.61.0     # Profiler de memoria
+line-profiler==4.1.1        # Profiler línea por línea
+py-spy==0.3.14              # Profiler de sampling para Python
+
+# -------------------------
+# Análisis de Código Avanzado
+# -------------------------
+vulture==2.10               # Detector de código muerto
+radon==6.0.1                # Análisis de complejidad ciclomática
+xenon==0.9.1                # Monitor de complejidad de código
+mccabe==0.7.0               # Medidor de complejidad ciclomática
+
+# -------------------------
+# Herramientas de Formato Adicionales
+# -------------------------
+autopep8==2.0.4             # Formateador automático PEP8
+docformatter==1.7.5         # Formateador de docstrings
+pyupgrade==3.10.1           # Actualizador de sintaxis Python
+
+# -------------------------
+# Otros (añade aquí herramientas de tu flujo de trabajo)
+# -------------------------
+# Puedes agregar aquí herramientas adicionales según tus necesidades.

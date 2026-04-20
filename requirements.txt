@@ -1,0 +1,58 @@
+# Dependencias principales para Prudencio Robot Control System
+# ========================================================
+
+# Framework web para API backend
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# Procesamiento de imágenes y visión artificial
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Interfaces gráficas y visualización
+matplotlib>=3.7.0
+
+# Análisis de sistema y monitoreo
+psutil>=5.9.0
+
+# Cliente HTTP para comunicación con API
+requests>=2.31.0
+
+# Procesamiento de datos y científico
+scipy>=1.11.0
+
+# Comunicación serie (para hardware)
+pyserial>=3.5
+
+# Configuración y archivos
+pyyaml>=6.0
+
+# Logging avanzado
+loguru>=0.7.0
+
+# Manejo de fechas y tiempo
+python-dateutil>=2.8.0
+
+# Utilidades adicionales
+click>=8.1.0
+
+# Desarrollo y testing (opcional)
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Dependencias opcionales para funcionalidades específicas
+# ======================================================
+
+# Para reconocimiento facial avanzado (opcional)
+# face-recognition>=1.3.0
+
+# Para procesamiento de audio/TTS (opcional)
+# pyttsx3>=2.90
+
+# Para machine learning avanzado (opcional)
+# torch>=2.0.0
+# torchvision>=0.15.0
+
+# Para interfaces web adicionales (opcional)
+# streamlit>=1.28.0

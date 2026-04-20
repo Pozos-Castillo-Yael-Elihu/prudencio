@@ -1,0 +1,293 @@
+.
+├── .coverage
+├── .env
+├── .pre-commit-config.yaml
+├── 1.sh
+├── debug.log
+├── docker-compose.yml
+├── Dockerfile
+├── ieee robotica.gif
+├── mapa_archivos.txt
+├── Prudencio.pdf
+├── README.md
+├── uno.sh
+├── .github/
+│   └── workflows/
+│       ├── .gitignore
+│       ├── CACHEDIR.TAG
+│       ├── README.md
+│       └── v/
+├── arduino/
+│   ├── communication.ino
+│   ├── config.h
+│   ├── main.ino
+│   ├── monster_motor_shield.ino
+│   ├── motor_control.ino
+│   ├── robot_unit.ino
+│   ├── sensor_readings.ino
+│   └── ...
+├── backend/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── ## Control con Xbox One S.md
+│   ├── config.py
+│   ├── constants.py
+│   ├── core.py
+│   ├── ia_module.py
+│   ├── launch_gui.py
+│   ├── main.py
+│   ├── metrics.py
+│   ├── robot_controller_sim.py
+│   ├── robot_controller.py
+│   ├── tts_handler.py
+│   ├── video_stream.py
+│   ├── __pycache__/
+│   │   ├── __init__.cpython-311.pyc
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── __main__.cpython-311.pyc
+│   │   ├── config.cpython-311.pyc
+│   │   └── ...
+│   ├── analytics/
+│   │   └── ...
+│   ├── api/
+│   │   └── ...
+│   ├── auth/
+│   │   └── ...
+│   ├── cloud/
+│   │   └── ...
+│   ├── controllers/
+│   │   └── ...
+│   ├── diagnostico/
+│   │   └── ...
+│   ├── flota/
+│   │   └── ...
+│   ├── handlers/
+│   │   ├── ws_handler.py
+│   │   ├── mqtt_handler.py
+│   │   └── ...
+│   ├── iot/
+│   │   └── ...
+│   ├── mapa/
+│   │   └── ...
+│   ├── modes/
+│   │   ├── real_mode.py
+│   │   ├── sim_mode.py
+│   │   └── ...
+│   ├── nlu/
+│   │   └── ...
+│   ├── notifications/
+│   │   └── ...
+│   ├── sdk/
+│   │   └── ...
+│   ├── security/
+│   │   └── ...
+│   ├── services/
+│   │   ├── ia_service.py
+│   │   ├── tts_service.py
+│   │   └── ...
+│   ├── users/
+│   │   └── ...
+│   ├── utils/
+│   │   ├── logger.py
+│   │   ├── config.py
+│   │   └── ...
+│   ├── webhooks/
+│   │   └── ...
+│   ├── webrtc/
+│   │   └── ...
+│   └── ...
+├── config/
+│   ├── config.json
+│   └── ...
+├── data/
+│   └── ...
+├── doc/
+│   ├── architecture.md
+│   ├── deployment.md
+│   ├── README.md
+│   ├── setup_guide.md
+│   └── usage_guide.md
+├── frontend/
+│   ├── __init__.py
+│   ├── <!DOCTYPE html>.html
+│   ├── a11y.test.js
+│   ├── analytics/
+│   │   └── index.html
+│   ├── app.js
+│   ├── control.html
+│   ├── control.js
+│   ├── from fastapi import FastAPI.py
+│   ├── i18n/
+│   │   ├── en.json
+│   │   └── es.json
+│   ├── index.html
+│   ├── style.css
+│   ├── dashboard.html
+│   ├── dashboard.js
+│   ├── dashboard.css
+│   ├── Untitled-1.json
+│   └── config.js
+├── install/
+│   ├── setup.sh
+│   ├── install_dependencies.sh
+│   ├── check_environment.sh
+│   └── ...
+├── logs/
+│   ├── debug.log
+│   ├── errorctl.txt
+│   ├── errorctl.%Y-%m-%d.txt
+│   └── ...
+├── mobile/
+│   ├── .gitignore
+│   ├── .metadata
+│   ├── analysis_options.yaml
+│   └── ...
+├── models/
+│   ├── __init__.py
+│   ├── emotion_detection_model.py
+│   └── ...
+├── requirements/
+│   ├── dev.txt
+│   └── requirements.txt
+├── robot/
+│   ├── __init__.py
+│   ├── brasos.py
+│   ├── dialogos.py
+│   ├── expresiones.py
+│   ├── movimiento_cabeza.py
+│   ├── seguir_mirada.py
+│   └── ...
+├── scripts/
+│   └── ...
+├── simulacion/
+│   ├── __init__.py
+│   ├── arduino_sensor_shield_5_0_sim.py
+│   ├── arduino_sim.py
+│   ├── buzzer_sim.py
+│   ├── esp32_sim.py
+│   ├── esp32cam_sim.py
+│   ├── mg995_sim.py
+│   ├── motor_sim.py
+│   ├── pca9685_sim.py
+│   ├── pantalla_gc9a01_sim.py
+│   ├── sensor_distancia_sim.py
+│   ├── sensor_linea_sim.py
+│   ├── servo_mg996r_sim.py
+│   ├── shield_sim.py
+│   ├── gui/
+│   │   ├── backend_api.py
+│   │   ├── main_gui.py
+│   │   └── simulador_carro.py
+│   └── ...
+├── src/
+│   ├── __init__.py
+│   ├── __pycache__/
+│   │   ├── __init__.cpython-311.pyc
+│   │   ├── __init__.cpython-312.pyc
+│   ├── analytics/
+│   │   ├── analytics_core.py
+│   ├── cloud/
+│   │   ├── cloud_utils.py
+│   ├── comunicacion/
+│   │   ├── esp32_handler.py
+│   │   ├── mqtt_client.py
+│   │   ├── usb_serial.py
+│   │   ├── __pycache__/
+│   ├── control/
+│   │   ├── app_control.py
+│   │   ├── motor_control.py
+│   │   ├── pid_controller.py
+│   │   ├── servo_control.py
+│   │   ├── xbox_control.py
+│   │   ├── __pycache__/
+│   ├── diagnostico/
+│   │   ├── autodiagnostico.py
+│   ├── flota/
+│   │   ├── flota_manager.py
+│   ├── ia/
+│   │   ├── ai_models.py
+│   │   └── ...
+│   ├── interfaz/
+│   │   └── ...
+│   ├── iot/
+│   │   └── ...
+│   ├── mapa/
+│   │   └── ...
+│   ├── navegacion/
+│   │   ├── automatico.py
+│   │   ├── demostracion.py
+│   │   ├── line_following.py
+│   │   ├── obstacle_avoidance.py
+│   │   ├── path_planning.py
+│   │   ├── pid_controller.py
+│   │   └── ...
+│   ├── nlu/
+│   │   └── ...
+│   ├── security/
+│   │   └── ...
+│   ├── t2s/
+│   │   └── ...
+│   ├── vision/
+│   │   └── ...
+│   ├── voz/
+│   │   └── ...
+│   ├── webhooks/
+│   │   └── ...
+│   ├── webrtc/
+│   │   └── ...
+├── static/
+│   └── ...
+├── tests/
+│   ├── __init__.py
+│   ├── test_404.py
+│   ├── test_api_endpoints.py
+│   ├── test_api_errors.py
+│   ├── test_backend.py
+│   ├── test_banner_and_main.py
+│   ├── test_config_and_logger.py
+│   ├── test_config_loader.py
+│   ├── test_dashboard_status.py
+│   ├── test_docs.py
+│   ├── test_emotion_detection_model.py
+│   ├── test_exception_handlers.py
+│   ├── test_face_recognition_model.py
+│   ├── test_handlers_async_helper.py
+│   ├── test_handlers_base_handler.py
+│   ├── test_handlers_initialization.py
+│   ├── test_headers_cors.py
+│   ├── test_health.py
+│   ├── test_ieee_endpoints.py
+│   ├── test_ieee_models.py
+│   ├── test_imports.py
+│   ├── test_lifecycle.py
+│   ├── test_main_async.py
+│   ├── test_main_async_script.py
+│   ├── test_motor_control.py
+│   ├── test_mqtt_ws.py
+│   ├── test_navigation.py
+│   ├── test_object_detection_model.py
+│   ├── test_pid.py
+│   ├── test_robot_command_endpoint.py
+│   ├── test_robot_controller.py
+│   ├── test_robot_move.py
+│   ├── test_robot_move_params.py
+│   ├── test_robot_status.py
+│   ├── test_static_and_frontend.py
+│   ├── test_system_status.py
+│   ├── test_telemetry_broadcast.py
+│   ├── test_tts.py
+│   ├── test_utils.py
+│   ├── test_utils_logger.py
+│   ├── test_vision.py
+│   ├── test_xbox_control.py
+│   ├── hardware/
+│   │   ├── test_arduino_comm.py
+│   │   ├── test_arduino_motor.py
+│   │   ├── test_arduino_ping.py
+│   │   ├── test_arduino_sensor.py
+│   │   ├── test_arduino_servo.py
+│   ├── e2e/
+│   │   ├── test_dashboard_e2e.py
+│   ├── e2e_frontend/
+│   │   ├── test_dashboard_e2e.py
+│   └── ...

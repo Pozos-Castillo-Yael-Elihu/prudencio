@@ -1,0 +1,294 @@
+/* CSS para assets estáticos y recursos visuales */
+
+/* Logo y branding */
+.prudencio-logo {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.prudencio-logo::before {
+    content: "P";
+}
+
+/* Iconos del sistema */
+.icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.icon-robot::before {
+    content: "🤖";
+    font-size: 20px;
+}
+
+.icon-camera::before {
+    content: "📷";
+    font-size: 18px;
+}
+
+.icon-microphone::before {
+    content: "🎤";
+    font-size: 18px;
+}
+
+.icon-settings::before {
+    content: "⚙️";
+    font-size: 18px;
+}
+
+.icon-play::before {
+    content: "▶️";
+    font-size: 16px;
+}
+
+.icon-pause::before {
+    content: "⏸️";
+    font-size: 16px;
+}
+
+.icon-stop::before {
+    content: "⏹️";
+    font-size: 16px;
+}
+
+.icon-warning::before {
+    content: "⚠️";
+    font-size: 18px;
+}
+
+.icon-success::before {
+    content: "✅";
+    font-size: 18px;
+}
+
+.icon-error::before {
+    content: "❌";
+    font-size: 18px;
+}
+
+/* Placeholders para imágenes */
+.image-placeholder {
+    background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    border: 2px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Avatares por defecto */
+.avatar-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+/* Estados del robot */
+.robot-status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.robot-status-indicator.connected {
+    background-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+    animation: pulse 2s infinite;
+}
+
+.robot-status-indicator.disconnected {
+    background-color: #f44336;
+}
+
+.robot-status-indicator.warning {
+    background-color: #ff9800;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(76, 175, 80, 0.9);
+    }
+    100% {
+        box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+    }
+}
+
+/* Indicadores de actividad */
+.activity-indicator {
+    display: inline-block;
+    position: relative;
+}
+
+.activity-indicator::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2196F3;
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Patrones de fondo */
+.circuit-pattern {
+    background-image: 
+        linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.grid-pattern {
+    background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 15px 15px;
+}
+
+/* Efectos visuales */
+.glow-effect {
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.glow-effect:hover {
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.5);
+}
+
+.neon-border {
+    border: 2px solid transparent;
+    background: linear-gradient(45deg, #667eea, #764ba2) border-box;
+    border-radius: 8px;
+    position: relative;
+}
+
+.neon-border::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 8px;
+    z-index: -1;
+    filter: blur(4px);
+}
+
+/* Gradientes predefinidos */
+.gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-success {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.gradient-warning {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.gradient-danger {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.gradient-info {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+/* Utilidades de texto */
+.text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.text-outline {
+    text-shadow: 
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+}
+
+/* Animaciones útiles */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.slide-up {
+    animation: slideUp 0.3s ease-out;
+}
+
+.bounce-in {
+    animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

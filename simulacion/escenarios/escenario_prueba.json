@@ -1,0 +1,477 @@
+{
+  "nombre": "Ciudad Demo Completa Mejorada",
+  "descripcion": "Escenario urbano avanzado con múltiples calles, avenidas, rotondas, intersecciones, semáforos, pasos peatonales, puentes, túneles, obstáculos variados, zonas prohibidas, rutas alternativas, personas, vehículos y detalles urbanos para simulación realista.",
+  "calles": [
+    {
+      "tipo": "avenida",
+      "inicio": [100, 100],
+      "fin": [600, 100],
+      "ancho": 40,
+      "nombre": "Avenida Principal",
+      "coordenadas_reales_inicio": [-34.603722, -58.381592],
+      "coordenadas_reales_fin": [-34.603800, -58.380000]
+    },
+    {
+      "tipo": "calle",
+      "inicio": [200, 200],
+      "fin": [200, 400],
+      "ancho": 20,
+      "nombre": "Calle 1",
+      "coordenadas_reales_inicio": [-34.603700, -58.381500],
+      "coordenadas_reales_fin": [-34.603900, -58.381500]
+    },
+    {
+      "tipo": "rotonda",
+      "centro": [400, 300],
+      "radio": 50,
+      "ancho": 30,
+      "nombre": "Rotonda Central",
+      "coordenadas_reales_centro": [-34.603800, -58.381200]
+    }
+  ],
+  "intersecciones": [
+    {
+      "posicion": [350, 100],
+      "tipo": "cruce",
+      "coordenadas_reales": [-34.603750, -58.381000]
+    },
+    {
+      "posicion": [350, 350],
+      "tipo": "cruce",
+      "coordenadas_reales": [-34.603950, -58.381000]
+    },
+    {
+      "posicion": [650, 100],
+      "tipo": "esquina",
+      "coordenadas_reales": [-34.603250, -58.381000]
+    },
+    {
+      "posicion": [50, 100],
+      "tipo": "esquina",
+      "coordenadas_reales": [-34.603950, -58.381600]
+    },
+    {
+      "posicion": [350, 225],
+      "tipo": "rotonda",
+      "coordenadas_reales": [-34.603850, -58.381100]
+    }
+  ],
+  "pasos_peatonales": [
+    {
+      "inicio": [330, 90],
+      "fin": [370, 110],
+      "ancho": 8,
+      "coordenadas_reales_inicio": [-34.603730, -58.381100],
+      "coordenadas_reales_fin": [-34.603770, -58.381080]
+    },
+    {
+      "inicio": [340, 340],
+      "fin": [360, 360],
+      "ancho": 8,
+      "coordenadas_reales_inicio": [-34.603740, -58.381340],
+      "coordenadas_reales_fin": [-34.603760, -58.381360]
+    },
+    {
+      "inicio": [650, 120],
+      "fin": [650, 140],
+      "ancho": 7,
+      "coordenadas_reales_inicio": [-34.603250, -58.381480],
+      "coordenadas_reales_fin": [-34.603250, -58.381460]
+    },
+    {
+      "inicio": [50, 120],
+      "fin": [50, 140],
+      "ancho": 7,
+      "coordenadas_reales_inicio": [-34.603950, -58.381480],
+      "coordenadas_reales_fin": [-34.603950, -58.381460]
+    }
+  ],
+  "semaforos": [
+    {
+      "posicion": [340, 95],
+      "orientacion": "norte-sur",
+      "estado": "rojo",
+      "coordenadas_reales": [-34.603740, -58.381090]
+    },
+    {
+      "posicion": [360, 105],
+      "orientacion": "sur-norte",
+      "estado": "verde",
+      "coordenadas_reales": [-34.603760, -58.381070]
+    },
+    {
+      "posicion": [650, 110],
+      "orientacion": "oeste-este",
+      "estado": "amarillo",
+      "coordenadas_reales": [-34.603250, -58.381090]
+    },
+    {
+      "posicion": [50, 110],
+      "orientacion": "este-oeste",
+      "estado": "rojo",
+      "coordenadas_reales": [-34.603950, -58.381090]
+    },
+    {
+      "posicion": [350, 225],
+      "orientacion": "rotonda",
+      "estado": "verde",
+      "coordenadas_reales": [-34.603850, -58.381100]
+    }
+  ],
+  "personas": [
+    {
+      "posicion": [360, 120],
+      "direccion": "sur",
+      "movimiento": "cruzando",
+      "emocion": "feliz",
+      "nombre": "Juan Perez",
+      "coordenadas_reales": [-34.603760, -58.381050]
+    },
+    {
+      "posicion": [320, 80],
+      "direccion": "norte",
+      "movimiento": "esperando",
+      "emocion": "neutral",
+      "nombre": "Ana Lopez",
+      "coordenadas_reales": [-34.603720, -58.381120]
+    },
+    {
+      "posicion": [650, 130],
+      "direccion": "oeste",
+      "movimiento": "cruzando",
+      "emocion": "sorprendido",
+      "nombre": "Persona 3",
+      "coordenadas_reales": [-34.603250, -58.381470]
+    },
+    {
+      "posicion": [200, 200],
+      "direccion": "este",
+      "movimiento": "caminando",
+      "emocion": "enojado",
+      "nombre": "Persona 4",
+      "coordenadas_reales": [-34.603700, -58.381500]
+    },
+    {
+      "posicion": [500, 300],
+      "direccion": "sur",
+      "movimiento": "esperando",
+      "emocion": "triste",
+      "nombre": "Persona 5",
+      "coordenadas_reales": [-34.603400, -58.381200]
+    }
+  ],
+  "vehiculos": [
+    {
+      "posicion": [100, 100],
+      "direccion": 0,
+      "tipo": "auto",
+      "color": "#1976D2",
+      "matricula": "ABC123",
+      "marca": "Toyota",
+      "modelo": "Corolla",
+      "coordenadas_reales": [-34.603800, -58.381600],
+      "altura": 1.5,
+      "orientacion": 0
+    },
+    {
+      "posicion": [600, 100],
+      "direccion": 180,
+      "tipo": "camioneta",
+      "color": "#388E3C",
+      "matricula": "XYZ789",
+      "marca": "Ford",
+      "modelo": "Ranger",
+      "coordenadas_reales": [-34.603400, -58.381600],
+      "altura": 1.8,
+      "orientacion": 180
+    },
+    {
+      "posicion": [350, 50],
+      "direccion": 90,
+      "tipo": "moto",
+      "color": "#F44336",
+      "matricula": "MOTO01",
+      "marca": "Honda",
+      "modelo": "CBR",
+      "coordenadas_reales": [-34.603550, -58.381700],
+      "altura": 1.1,
+      "orientacion": 90
+    },
+    {
+      "posicion": [350, 350],
+      "direccion": 270,
+      "tipo": "camion",
+      "color": "#FFA000",
+      "matricula": "CAM456",
+      "marca": "Mercedes",
+      "modelo": "Actros",
+      "coordenadas_reales": [-34.603550, -58.381300],
+      "altura": 3.2,
+      "orientacion": 270
+    },
+    {
+      "posicion": [200, 250],
+      "direccion": 90,
+      "tipo": "bicicleta",
+      "color": "#00BCD4",
+      "matricula": "BIKE1",
+      "marca": "Trek",
+      "modelo": "FX",
+      "coordenadas_reales": [-34.603700, -58.381400],
+      "altura": 1.2,
+      "orientacion": 90
+    }
+  ],
+  "obstaculos": [
+    {
+      "posicion": [350, 250],
+      "radio": 10,
+      "tipo": "cono",
+      "coordenadas_reales": [-34.603750, -58.381300]
+    }
+  ],
+  "detalles_urbanos": [
+    {
+      "tipo": "arbol",
+      "posicion": [80, 80],
+      "radio": 10,
+      "altura": 40,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603820, -58.381620],
+      "orientacion": 0
+    },
+    {
+      "tipo": "arbol",
+      "posicion": [600, 80],
+      "radio": 12,
+      "altura": 45,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603400, -58.381620],
+      "orientacion": 0
+    },
+    {
+      "tipo": "poste",
+      "posicion": [370, 90],
+      "altura": 25,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603570, -58.381090],
+      "orientacion": 0
+    },
+    {
+      "tipo": "banca",
+      "posicion": [370, 130],
+      "orientacion": 90,
+      "altura": 2,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603570, -58.381050]
+    },
+    {
+      "tipo": "parada_bus",
+      "posicion": [600, 120],
+      "altura": 3,
+      "orientacion": 0,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603400, -58.381480]
+    },
+    {
+      "tipo": "fuente",
+      "posicion": [350, 225],
+      "radio": 15,
+      "altura": 4,
+      "orientacion": 0,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603550, -58.381375]
+    },
+    {
+      "tipo": "estatua",
+      "posicion": [120, 350],
+      "altura": 20,
+      "orientacion": 0,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603780, -58.381300]
+    },
+    {
+      "tipo": "cabina_telefonica",
+      "posicion": [650, 300],
+      "altura": 2.5,
+      "orientacion": 0,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603250, -58.381200]
+    },
+    {
+      "tipo": "papelera",
+      "posicion": [200, 150],
+      "altura": 1,
+      "orientacion": 0,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603700, -58.381450]
+    },
+    {
+      "tipo": "señal_transito",
+      "posicion": [500, 100],
+      "tipo_senal": "alto",
+      "altura": 2.2,
+      "orientacion": 0,
+      "detectable_por": ["object_detection"],
+      "coordenadas_reales": [-34.603400, -58.381600]
+    }
+  ],
+  "zonas_prohibidas": [
+    {
+      "nombre": "Zona de Obras",
+      "poligono": [
+        [500, 80],
+        [520, 80],
+        [520, 120],
+        [500, 120]
+      ],
+      "coordenadas_reales_poligono": [
+        [-34.603600, -58.381200],
+        [-34.603580, -58.381200],
+        [-34.603580, -58.381160],
+        [-34.603600, -58.381160]
+      ]
+    },
+    {
+      "nombre": "Zona Escolar",
+      "poligono": [
+        [100, 300],
+        [180, 300],
+        [180, 350],
+        [100, 350]
+      ],
+      "coordenadas_reales_poligono": [
+        [-34.603900, -58.381350],
+        [-34.603820, -58.381350],
+        [-34.603820, -58.381300],
+        [-34.603900, -58.381300]
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "nombre": "Ruta Principal",
+      "puntos": [
+        [60, 100], [200, 100], [350, 100], [500, 100], [650, 100], [650, 225], [650, 350]
+      ],
+      "coordenadas_reales_puntos": [
+        [-34.603840, -58.381600],
+        [-34.603700, -58.381600],
+        [-34.603550, -58.381600],
+        [-34.603400, -58.381600],
+        [-34.603250, -58.381600],
+        [-34.603250, -58.381475],
+        [-34.603250, -58.381350]
+      ]
+    },
+    {
+      "nombre": "Ruta Alternativa Norte",
+      "puntos": [
+        [60, 100], [100, 50], [600, 50], [650, 100]
+      ],
+      "coordenadas_reales_puntos": [
+        [-34.603840, -58.381600],
+        [-34.603800, -58.381700],
+        [-34.603400, -58.381700],
+        [-34.603250, -58.381600]
+      ]
+    },
+    {
+      "nombre": "Ruta Sur",
+      "puntos": [
+        [60, 100], [50, 200], [50, 350], [600, 350], [650, 350]
+      ],
+      "coordenadas_reales_puntos": [
+        [-34.603840, -58.381600],
+        [-34.603950, -58.381500],
+        [-34.603950, -58.381300],
+        [-34.603400, -58.381300],
+        [-34.603250, -58.381350]
+      ]
+    },
+    {
+      "nombre": "Ruta Rotonda",
+      "puntos": [
+        [350, 100], [350, 150], [350, 225], [400, 225], [450, 225], [500, 225], [650, 225]
+      ],
+      "coordenadas_reales_puntos": [
+        [-34.603550, -58.381600],
+        [-34.603550, -58.381550],
+        [-34.603550, -58.381475],
+        [-34.603500, -58.381475],
+        [-34.603450, -58.381475],
+        [-34.603400, -58.381475],
+        [-34.603250, -58.381475]
+      ]
+    },
+    {
+      "nombre": "Ruta Puente-Túnel",
+      "puntos": [
+        [200, 50], [200, 200], [200, 350], [500, 350], [500, 200], [500, 50]
+      ],
+      "coordenadas_reales_puntos": [
+        [-34.603700, -58.381700],
+        [-34.603700, -58.381500],
+        [-34.603700, -58.381300],
+        [-34.603400, -58.381300],
+        [-34.603400, -58.381500],
+        [-34.603400, -58.381700]
+      ]
+    }
+  ],
+  "meta": {
+    "posicion": [650, 350],
+    "descripcion": "Destino final del recorrido",
+    "coordenadas_reales": [-34.603250, -58.381350],
+    "altura": 0,
+    "orientacion": 0
+  },
+  "ia_simulacion": {
+    "face_recognition": [
+      {
+        "persona_id": 1,
+        "nombre": "Juan Perez",
+        "posicion": [360, 120],
+        "emocion": "feliz",
+        "coordenadas_reales": [-34.603760, -58.381050],
+        "altura": 1.7,
+        "orientacion": 180
+      },
+      {
+        "persona_id": 2,
+        "nombre": "Ana Lopez",
+        "posicion": [320, 80],
+        "emocion": "neutral",
+        "coordenadas_reales": [-34.603720, -58.381120],
+        "altura": 1.65,
+        "orientacion": 0
+      }
+    ],
+    "object_detection": [
+      {
+        "tipo": "cono",
+        "posicion": [200, 110],
+        "coordenadas_reales": [-34.603700, -58.381590],
+        "altura": 0.5,
+        "orientacion": 0
+      },
+      {
+        "tipo": "bache",
+        "posicion": [400, 100],
+        "coordenadas_reales": [-34.603500, -58.381600],
+        "altura": 0.1,
+        "orientacion": 0
+      }
+    ],
+    "emotion_recognition": [
+      {
+        "persona_id": 1,
+        "emocion": "feliz"
+      },
+      {
+        "persona_id": 2,
+        "emocion": "neutral"
+      }
+    ]
+  }
+}

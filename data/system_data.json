@@ -1,0 +1,93 @@
+{
+  "training_data": {
+    "face_recognition": {
+      "dataset_path": "./data/faces/",
+      "known_faces": [],
+      "encoding_file": "./data/face_encodings.pkl",
+      "confidence_threshold": 0.6
+    },
+    "object_detection": {
+      "model_path": "./models/object_detection_model.tflite",
+      "labels_file": "./data/coco_labels.txt",
+      "confidence_threshold": 0.5,
+      "max_detections": 10
+    },
+    "emotion_recognition": {
+      "model_path": "./models/emotion_recognition_model.tflite",
+      "emotions": [
+        "angry", "disgust", "fear", "happy", 
+        "neutral", "sad", "surprise"
+      ],
+      "confidence_threshold": 0.4
+    }
+  },
+  "calibration_data": {
+    "sensors": {
+      "ultrasonic": {
+        "max_distance_cm": 400,
+        "min_distance_cm": 2,
+        "calibration_offset": 0.0
+      },
+      "line_following": {
+        "threshold_values": [500, 600, 700],
+        "sensor_positions": ["left", "center", "right"]
+      },
+      "imu": {
+        "gyro_offsets": [0.0, 0.0, 0.0],
+        "accel_offsets": [0.0, 0.0, 0.0],
+        "mag_offsets": [0.0, 0.0, 0.0]
+      }
+    },
+    "motors": {
+      "left_motor": {
+        "max_speed": 255,
+        "min_speed": 50,
+        "calibration_factor": 1.0
+      },
+      "right_motor": {
+        "max_speed": 255,
+        "min_speed": 50,
+        "calibration_factor": 0.98
+      }
+    },
+    "servos": {
+      "head_pan": {
+        "min_angle": 0,
+        "max_angle": 180,
+        "center_angle": 90
+      },
+      "head_tilt": {
+        "min_angle": 45,
+        "max_angle": 135,
+        "center_angle": 90
+      }
+    }
+  },
+  "navigation_data": {
+    "maps": {
+      "default_map": "./data/maps/default.json",
+      "waypoints": [],
+      "obstacles": [],
+      "safe_zones": []
+    },
+    "path_planning": {
+      "algorithm": "A*",
+      "grid_resolution": 0.1,
+      "robot_radius": 0.2,
+      "max_planning_time": 5.0
+    }
+  },
+  "settings": {
+    "default_language": "es",
+    "voice_activation": false,
+    "auto_navigation": false,
+    "debug_mode": true,
+    "simulation_mode": false
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-08-08",
+    "last_updated": "2025-08-08",
+    "description": "Configuración de datos para el sistema Prudencio"
+  }
+}

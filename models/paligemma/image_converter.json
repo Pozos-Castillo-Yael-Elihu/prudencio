@@ -1,0 +1,15 @@
+{
+  "module": "keras_hub.src.models.pali_gemma.pali_gemma_image_converter",
+  "class_name": "PaliGemmaImageConverter",
+  "config": {
+    "name": "pali_gemma_image_converter",
+    "trainable": true,
+    "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"bfloat16"}},
+    "image_size": [224, 224],
+    "scale": 0.00784313725490196,
+    "offset": -1,
+    "interpolation": "bilinear",
+    "crop_to_aspect_ratio": true
+  },
+  "registered_name": "keras_hub>PaliGemmaImageConverter"
+}

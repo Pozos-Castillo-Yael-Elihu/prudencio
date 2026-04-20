@@ -1,0 +1,58 @@
+version: "3.8"
+services:
+  backend:
+    build: .
+    container_name: prudencio-backend
+    ports:
+      - "8000:8000" # Asegúrate que coincide con config/config.json
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+      - ./frontend:/app/frontend
+      - ./static:/app/static
+    environment:
+      - CONFIG_PATH=/app/config/config.json
+      - PRUDENCIO_SIM=false # Cambia a true si quieres modo simulación
+      - TZ=America/Mexico_City
+    depends_on:
+      - mqtt
+
+  frontend:
+    build:
+      context: ./frontend-react
+      dockerfile: Dockerfile
+    container_name: prudencio-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v2
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    container_name: prudencio-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - prudencio-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: prudencio_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - prudencio-network
+
+networks:
+  prudencio-network:
+    driver: bridge
+
+volumes:
+  ollama_data:

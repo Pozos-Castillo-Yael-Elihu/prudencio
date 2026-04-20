@@ -1,0 +1,86 @@
+{
+  "module": "keras_hub.src.models.pali_gemma.pali_gemma_causal_lm",
+  "class_name": "PaliGemmaCausalLM",
+  "config": {
+    "backbone": {
+      "module": "keras_hub.src.models.pali_gemma.pali_gemma_backbone",
+      "class_name": "PaliGemmaBackbone",
+      "config": {
+        "name": "pali_gemma_backbone",
+        "trainable": true,
+        "vocabulary_size": 257152,
+        "image_size": 224,
+        "num_layers": 18,
+        "num_query_heads": 8,
+        "num_key_value_heads": 1,
+        "hidden_dim": 2048,
+        "intermediate_dim": 32768,
+        "head_dim": 256,
+        "vit_patch_size": 14,
+        "vit_num_heads": 16,
+        "vit_hidden_dim": 1152,
+        "vit_num_layers": 27,
+        "vit_intermediate_dim": 4304,
+        "vit_pooling": null,
+        "vit_classifier_activation": null,
+        "vit_name": null,
+        "query_head_dim_normalize": true,
+        "use_post_ffw_norm": false,
+        "use_post_attention_norm": false,
+        "final_logit_soft_cap": null,
+        "attention_logit_soft_cap": null,
+        "sliding_window_size": 4096,
+        "use_sliding_window_attention": false,
+        "layer_norm_epsilon": 1e-06,
+        "dropout": 0
+      },
+      "registered_name": "keras_hub>PaliGemmaBackbone"
+    },
+    "preprocessor": {
+      "module": "keras_hub.src.models.pali_gemma.pali_gemma_causal_lm_preprocessor",
+      "class_name": "PaliGemmaCausalLMPreprocessor",
+      "config": {
+        "name": "pali_gemma_causal_lm_preprocessor",
+        "trainable": true,
+        "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"bfloat16"}},
+        "tokenizer": {
+          "module": "keras_hub.src.models.pali_gemma.pali_gemma_tokenizer",
+          "class_name": "PaliGemmaTokenizer",
+          "config": {
+            "name": "pali_gemma_tokenizer",
+            "trainable": true,
+            "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"int32"}},
+            "config_file": "tokenizer.json",
+            "proto": null,
+            "sequence_length": null,
+            "add_bos": false,
+            "add_eos": false
+          },
+          "registered_name": "keras_hub>PaliGemmaTokenizer"
+        },
+        "image_converter": {
+          "module": "keras_hub.src.models.pali_gemma.pali_gemma_image_converter",
+          "class_name": "PaliGemmaImageConverter",
+          "config": {
+            "name": "pali_gemma_image_converter",
+            "trainable": true,
+            "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"bfloat16"}},
+            "image_size": [224, 224],
+            "scale": 0.00784313725490196,
+            "offset": -1,
+            "interpolation": "bilinear",
+            "crop_to_aspect_ratio": true
+          },
+          "registered_name": "keras_hub>PaliGemmaImageConverter"
+        },
+        "config_file": "preprocessor.json",
+        "sequence_length": 1024,
+        "add_start_token": true,
+        "add_end_token": true
+      },
+      "registered_name": "keras_hub>PaliGemmaCausalLMPreprocessor"
+    },
+    "name": "pali_gemma_causal_lm"
+  },
+  "registered_name": "keras_hub>PaliGemmaCausalLM"
+}

@@ -1,0 +1,1 @@
+from .automatic_mode import AutomaticMode

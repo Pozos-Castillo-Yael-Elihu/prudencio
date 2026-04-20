@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TFJS Demo - Prudencio</title>
+  <script src="/static/tfjs/loader.js"></script>
+  <style>
+    body{font-family: system-ui, Arial, sans-serif; margin: 20px;}
+    #video{width: 640px; height: 480px; background:#111;}
+    #canvas{position: absolute; left:0; top:0;}
+    .stack{position:relative; width:640px; height:480px;}
+  </style>
+</head>
+<body>
+  <h1>TFJS: COCO-SSD Webcam Demo</h1>
+  <p>Abre permisos de cámara si se solicita. Dibuja detecciones sobre el video.</p>
+  <div class="stack">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas" width="640" height="480"></canvas>
+  </div>
+  <script>
+    (async () => {
+      await TFJSLoader.ensure();
+      const model = await TFJSLoader.loadCocoSsd();
+      const video = document.getElementById('video');
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+      video.srcObject = stream;
+      await new Promise(r => video.onloadedmetadata = r);
+
+      async function loop(){
+        const preds = await model.detect(video);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.strokeStyle = '#00e676';
+        ctx.lineWidth = 2;
+        ctx.font = '14px monospace';
+        for(const p of preds){
+          const [x,y,w,h] = p.bbox;
+          ctx.strokeRect(x,y,w,h);
+          ctx.fillStyle = 'rgba(0,0,0,0.6)';
+          ctx.fillRect(x, y-18, ctx.measureText(p.class+" "+(p.score*100).toFixed(1)+"%" ).width+8, 18);
+          ctx.fillStyle = '#fff';
+          ctx.fillText(p.class+" "+(p.score*100).toFixed(1)+"%", x+4, y-4);
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>

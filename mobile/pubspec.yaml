@@ -1,0 +1,103 @@
+name: prudencio_mobile
+description: "Aplicación móvil profesional para el control del robot Prudencio - Sistema de robótica avanzada con IA integrada"
+
+# Configuración de publicación (privado)
+publish_to: 'none'
+
+# Información de versión
+version: 3.0.0+1
+
+# Configuración del entorno
+environment:
+  sdk: ^3.7.2
+
+# Dependencias principales
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI y Material Design
+  cupertino_icons: ^1.0.8
+  material_color_utilities: ^0.8.0
+  
+  # Networking y API
+  http: ^1.2.0
+  dio: ^5.4.0
+  web_socket_channel: ^2.4.0
+  
+  # Estado y gestión de datos
+  provider: ^6.1.1
+  riverpod: ^2.4.9
+  flutter_riverpod: ^2.4.9
+  
+  # Almacenamiento local
+  shared_preferences: ^2.2.2
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  
+  # Utilidades
+  intl: ^0.19.0
+  uuid: ^4.3.3
+  logger: ^2.0.2+1
+  
+  # UI Componentes
+  flutter_staggered_grid_view: ^0.7.0
+  animations: ^2.0.11
+  shimmer: ^3.0.0
+  lottie: ^3.0.0
+  
+  # Hardware y sensores
+  sensors_plus: ^4.0.2
+  battery_plus: ^5.0.2
+  connectivity_plus: ^5.0.2
+  
+  # Media y cámara
+  camera: ^0.10.5+9
+  image_picker: ^1.0.7
+  video_player: ^2.8.2
+  
+  # Notificaciones
+  flutter_local_notifications: ^17.0.0
+  
+  # Charts y gráficos
+  fl_chart: ^0.66.2
+  syncfusion_flutter_charts: ^24.2.9
+  
+  # Configuración y seguridad
+  flutter_secure_storage: ^9.0.0
+  crypto: ^3.0.3
+
+# Dependencias de desarrollo
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  mockito: ^5.4.4
+  integration_test:
+    sdk: flutter
+
+# Configuración de Flutter
+flutter:
+  uses-material-design: true
+  
+  # Assets de la aplicación
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/sounds/
+    - assets/config/
+  
+  # Fuentes personalizadas
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Roboto-Light.ttf
+          weight: 300
+    
+    - family: PrudencioIcons
+      fonts:
+        - asset: assets/fonts/PrudencioIcons.ttf

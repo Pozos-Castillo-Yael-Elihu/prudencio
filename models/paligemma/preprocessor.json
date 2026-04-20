@@ -1,0 +1,44 @@
+{
+  "module": "keras_hub.src.models.pali_gemma.pali_gemma_causal_lm_preprocessor",
+  "class_name": "PaliGemmaCausalLMPreprocessor",
+  "config": {
+    "name": "pali_gemma_causal_lm_preprocessor",
+    "trainable": true,
+    "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"bfloat16"}},
+    "tokenizer": {
+      "module": "keras_hub.src.models.pali_gemma.pali_gemma_tokenizer",
+      "class_name": "PaliGemmaTokenizer",
+      "config": {
+        "name": "pali_gemma_tokenizer",
+        "trainable": true,
+        "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"int32"}},
+        "config_file": "tokenizer.json",
+        "proto": null,
+        "sequence_length": null,
+        "add_bos": false,
+        "add_eos": false
+      },
+      "registered_name": "keras_hub>PaliGemmaTokenizer"
+    },
+    "image_converter": {
+      "module": "keras_hub.src.models.pali_gemma.pali_gemma_image_converter",
+      "class_name": "PaliGemmaImageConverter",
+      "config": {
+        "name": "pali_gemma_image_converter",
+        "trainable": true,
+        "dtype": {"module":"keras","class_name":"DTypePolicy","config":{"name":"bfloat16"}},
+        "image_size": [224, 224],
+        "scale": 0.00784313725490196,
+        "offset": -1,
+        "interpolation": "bilinear",
+        "crop_to_aspect_ratio": true
+      },
+      "registered_name": "keras_hub>PaliGemmaImageConverter"
+    },
+    "config_file": "preprocessor.json",
+    "sequence_length": 1024,
+    "add_start_token": true,
+    "add_end_token": true
+  },
+  "registered_name": "keras_hub>PaliGemmaCausalLMPreprocessor"
+}

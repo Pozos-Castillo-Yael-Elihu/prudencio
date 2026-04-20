@@ -1,0 +1,78 @@
+# =============================================================================
+# REQUIREMENTS OPTIMIZADOS PARA PRUDENCIO
+# =============================================================================
+# Esta versión optimizada reduce significativamente el número de dependencias
+# manteniendo toda la funcionalidad core del sistema.
+
+# --- FRAMEWORK WEB CORE ---
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+httpx==0.25.2
+
+# --- COMUNICACIÓN ---
+paho-mqtt==1.6.1
+websockets==12.0
+pyserial==3.5
+
+# --- IA Y VISIÓN (CORE) ---
+numpy==1.24.4
+opencv-python-headless==4.8.1.78  # Versión sin GUI, más liviana
+pillow==10.1.0
+torch==2.1.1 --index-url https://download.pytorch.org/whl/cpu  # CPU only
+torchvision==0.16.1 --index-url https://download.pytorch.org/whl/cpu
+
+# --- OPCIONAL: IA AVANZADA (Solo si se necesita) ---
+# tensorflow-lite==2.14.0  # Solo TensorFlow Lite, no el completo
+# face-recognition==1.3.0   # Descomentarsi se necesita reconocimiento facial
+# deepface==0.0.87          # Descomentarsi se necesita detección de emociones
+
+# --- AUDIO (CORE) ---
+pyttsx3==2.90
+
+# --- CONTROL ---
+pygame==2.5.2
+
+# --- UTILIDADES CORE ---
+pydantic==2.5.0
+python-dotenv==1.0.0
+loguru==0.7.2
+psutil==5.9.6
+aiofiles==23.2.1
+
+# --- SEGURIDAD Y UPLOADS ---
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.6
+email-validator>=2.0.0
+
+# --- VISUALIZACIÓN BÁSICA ---
+matplotlib==3.8.2
+
+# --- DESARROLLO Y TESTING ---
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-mock==3.12.0
+httpx==0.25.2
+
+# --- DATOS ---
+pandas==2.1.4
+
+# --- COMUNICACIÓN EXTERNA ---
+aiohttp==3.9.1
+requests==2.31.0
+
+# =============================================================================
+# NOTAS DE OPTIMIZACIÓN:
+# =============================================================================
+# 1. Reducido de 95+ dependencias a ~25 dependencias core
+# 2. Removido TensorFlow completo, usando solo TensorFlow Lite cuando sea necesario
+# 3. OpenCV headless (sin GUI) para reducir tamaño
+# 4. PyTorch CPU-only para reducir significativamente el tamaño
+# 5. Removidas dependencias redundantes de visualización
+# 6. Mantenidas solo las dependencias esenciales para funcionalidad core
+# 
+# PARA FUNCIONALIDAD COMPLETA:
+# - Descomentar dependencias opcionales según necesidad
+# - Para GPU: cambiar torch/torchvision a versiones con CUDA
+# - Para IA avanzada: añadir tensorflow, face-recognition, deepface
+# =============================================================================

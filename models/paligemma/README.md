@@ -1,0 +1,1 @@
+Este directorio contiene metadatos JSON para la configuración de PaliGemma (tokenizer, preprocesador, convertidor de imagen y task). El archivo de pesos (.h5) no se versiona por tamaño/licencia. Carga opcional: usa KerasHub y apunta a estos JSON si deseas instanciar el modelo. Si no lo usarás, puedes ignorarlo sin romper el proyecto.

@@ -1,0 +1,314 @@
+{
+  "robot_config": {
+    "name": "prudencio",
+    "version": "4.0",
+    "pyrobot_integration": true,
+    "components": {
+      "base": {
+        "enabled": true,
+        "controller_type": "proportional",
+        "max_linear_speed": 1.0,
+        "max_angular_speed": 1.0,
+        "safety_enabled": true,
+        "collision_threshold": 0.5,
+        "cliff_detection": true,
+        "wheel_drop_detection": true,
+        "planning": {
+          "use_map": false,
+          "close_loop": true,
+          "smooth_trajectory": true,
+          "goal_tolerance": {
+            "position": 0.1,
+            "angle": 0.1
+          }
+        }
+      },
+      "arm": {
+        "enabled": true,
+        "dof": 5,
+        "control_mode": "position",
+        "use_moveit": true,
+        "planning_attempts": 5,
+        "planning_time": 10.0,
+        "joint_limits": [
+          [-3.14159, 3.14159],
+          [-3.14159, 3.14159],
+          [-3.14159, 3.14159],
+          [-3.14159, 3.14159],
+          [-3.14159, 3.14159]
+        ],
+        "home_position": [0.0, 0.5, -0.5, 0.0, 0.0],
+        "joint_speed": 0.5,
+        "safety": {
+          "max_joint_velocity": 2.0,
+          "max_joint_acceleration": 4.0,
+          "collision_detection": true
+        },
+        "kinematics": {
+          "solver": "analytical",
+          "timeout": 5.0,
+          "attempts": 3
+        }
+      },
+      "camera": {
+        "enabled": true,
+        "pan_limits": [-1.5708, 1.5708],
+        "tilt_limits": [-0.7854, 0.7854],
+        "pan_speed": 1.0,
+        "tilt_speed": 1.0,
+        "image_resolution": {
+          "width": 640,
+          "height": 480
+        },
+        "depth_sensor": {
+          "enabled": true,
+          "max_range": 10.0,
+          "min_range": 0.1
+        },
+        "intrinsics": {
+          "fx": 525.0,
+          "fy": 525.0,
+          "cx": 320.0,
+          "cy": 240.0
+        }
+      },
+      "gripper": {
+        "enabled": true,
+        "type": "parallel",
+        "max_opening": 0.08,
+        "min_opening": 0.0,
+        "grip_force": 50.0,
+        "speed": 0.5,
+        "position_tolerance": 0.005,
+        "force_feedback": true
+      }
+    }
+  },
+  "pyrobot_settings": {
+    "base_controllers": {
+      "proportional": {
+        "linear_gain": 1.0,
+        "angular_gain": 1.0,
+        "max_linear_speed": 1.0,
+        "max_angular_speed": 1.0
+      },
+      "ilqr": {
+        "horizon": 10,
+        "dt": 0.1,
+        "max_iterations": 100,
+        "tolerance": 1e-4
+      },
+      "movebase": {
+        "global_planner": "navfn",
+        "local_planner": "dwa",
+        "recovery_behaviors": true
+      },
+      "pid": {
+        "linear_kp": 1.0,
+        "linear_ki": 0.1,
+        "linear_kd": 0.01,
+        "angular_kp": 1.0,
+        "angular_ki": 0.1,
+        "angular_kd": 0.01
+      }
+    },
+    "arm_settings": {
+      "moveit_config": {
+        "planning_group": "arm",
+        "planner": "RRTConnect",
+        "planning_time": 10.0,
+        "planning_attempts": 5,
+        "max_velocity_scaling": 0.5,
+        "max_acceleration_scaling": 0.5
+      },
+      "control_modes": {
+        "position": {
+          "interpolation": "linear",
+          "time_scaling": 1.0
+        },
+        "velocity": {
+          "max_velocity": 2.0,
+          "acceleration_limit": 4.0
+        },
+        "torque": {
+          "max_torque": [50, 50, 30, 20, 10],
+          "safety_factor": 0.8
+        }
+      }
+    },
+    "safety_settings": {
+      "emergency_stop": {
+        "enabled": true,
+        "deceleration": 5.0
+      },
+      "collision_avoidance": {
+        "enabled": true,
+        "safety_distance": 0.1,
+        "reaction_time": 0.1
+      },
+      "workspace_limits": {
+        "base": {
+          "x_min": -5.0,
+          "x_max": 5.0,
+          "y_min": -5.0,
+          "y_max": 5.0
+        },
+        "arm": {
+          "workspace_radius": 0.8,
+          "z_min": 0.0,
+          "z_max": 1.5
+        }
+      },
+      "monitoring": {
+        "joint_temperature": true,
+        "motor_currents": true,
+        "battery_level": true,
+        "system_health": true
+      }
+    }
+  },
+  "integration_settings": {
+    "event_system": {
+      "queue_size": 1000,
+      "update_rate": 30,
+      "log_events": true
+    },
+    "communication": {
+      "ros_enabled": false,
+      "websocket_port": 8765,
+      "api_port": 8080
+    },
+    "logging": {
+      "level": "INFO",
+      "file": "logs/pyrobot_integration.log",
+      "max_size_mb": 100,
+      "backup_count": 5
+    },
+    "performance": {
+      "max_cpu_usage": 80,
+      "max_memory_usage": 75,
+      "monitoring_interval": 5.0
+    }
+  },
+  "demo_configurations": {
+    "basic_navigation": {
+      "enabled": true,
+      "waypoints": [
+        [1.0, 0.0, 0.0],
+        [1.0, 1.0, 1.5708],
+        [0.0, 1.0, 3.14159],
+        [0.0, 0.0, 0.0]
+      ]
+    },
+    "manipulation_demo": {
+      "enabled": true,
+      "pick_position": [0.4, 0.1, 0.2],
+      "place_position": [0.2, -0.1, 0.25],
+      "approach_height": 0.1
+    },
+    "inspection_demo": {
+      "enabled": true,
+      "scan_angles": [-0.7854, -0.3927, 0.0, 0.3927, 0.7854],
+      "inspection_height": 0.3
+    }
+  },
+  "task_templates": {
+    "pick_and_place": {
+      "description": "Tarea básica de pick and place",
+      "steps": [
+        {
+          "action": "navigate",
+          "component": "base",
+          "params": {"position": "pick_location"}
+        },
+        {
+          "action": "scan_area",
+          "component": "camera",
+          "params": {"scan_pattern": "panoramic"}
+        },
+        {
+          "action": "approach_object",
+          "component": "arm",
+          "params": {"approach_height": 0.1}
+        },
+        {
+          "action": "grasp",
+          "component": "gripper",
+          "params": {"force": "gentle"}
+        },
+        {
+          "action": "lift",
+          "component": "arm",
+          "params": {"lift_height": 0.1}
+        },
+        {
+          "action": "navigate",
+          "component": "base",
+          "params": {"position": "place_location"}
+        },
+        {
+          "action": "place",
+          "component": "arm",
+          "params": {"place_height": 0.05}
+        },
+        {
+          "action": "release",
+          "component": "gripper",
+          "params": {}
+        }
+      ]
+    },
+    "inspection_patrol": {
+      "description": "Patrullaje con inspección visual",
+      "steps": [
+        {
+          "action": "plan_route",
+          "component": "base",
+          "params": {"waypoints": "inspection_points"}
+        },
+        {
+          "action": "patrol",
+          "component": "base",
+          "params": {"speed": "slow"}
+        },
+        {
+          "action": "inspect",
+          "component": "camera",
+          "params": {"duration": 5.0}
+        }
+      ]
+    },
+    "collaborative_task": {
+      "description": "Tarea que requiere coordinación multi-componente",
+      "steps": [
+        {
+          "action": "coordinate",
+          "components": ["base", "arm", "camera"],
+          "params": {"synchronize": true}
+        }
+      ]
+    }
+  },
+  "advanced_features": {
+    "slam": {
+      "enabled": false,
+      "algorithm": "gmapping",
+      "map_resolution": 0.05
+    },
+    "object_detection": {
+      "enabled": true,
+      "models": ["yolo", "mobilenet"],
+      "confidence_threshold": 0.5
+    },
+    "path_planning": {
+      "global_planner": "A*",
+      "local_planner": "DWA",
+      "obstacle_inflation": 0.2
+    },
+    "learning": {
+      "enabled": false,
+      "algorithm": "reinforcement_learning",
+      "model_path": "models/rl_model.pkl"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# Dependencias para generación de documentación
+# Instala con: pip install -r requirements/docs.txt
+
+# -------------------------
+# Generación de Documentación
+# -------------------------
+mkdocs==1.5.3               # Generador de documentación estática
+mkdocs-material==9.4.6      # Tema Material Design para MkDocs
+mkdocstrings[python]==0.23.0 # Plugin para documentación automática de código Python
+mkdocs-autorefs==0.5.0      # Referencias automáticas entre páginas
+
+# -------------------------
+# Documentación de API
+# -------------------------
+pdoc3==0.10.0               # Generador de documentación HTML para módulos Python
+sphinx==7.1.2               # Sistema de documentación para Python
+sphinx-rtd-theme==1.3.0     # Tema Read the Docs para Sphinx
+sphinx-autodoc-typehints==1.25.2 # Soporte para type hints en Sphinx
+
+# -------------------------
+# Diagramas y Visualización
+# -------------------------
+diagrams==0.23.4            # Creación de diagramas de arquitectura
+graphviz==0.20.1            # Herramientas de visualización de grafos
+plantuml==0.3.0             # Diagramas UML
+
+# -------------------------
+# Conversión y Exportación
+# -------------------------
+pypandoc==1.11              # Conversión entre formatos de documentos
+weasyprint==60.1            # Conversión HTML a PDF
+markdown==3.5.1             # Procesador de Markdown
+
+# -------------------------
+# Análisis de Código
+# -------------------------
+pydeps==1.12.17             # Análisis de dependencias de módulos Python
+pyreverse==3.0.2            # Generación de diagramas UML desde código Python
+
+# -------------------------
+# Herramientas de Escritura
+# -------------------------
+proselint==0.13.0           # Linter para prosa en inglés
+vale==2.29.6                # Linter para documentación técnica (binario externo)
+
+# -------------------------
+# Notas de Instalación
+# -------------------------
+# Para generar PDFs con WeasyPrint, instala también:
+# Ubuntu/Debian: sudo apt-get install python3-cffi python3-brotli libpango-1.0-0 libharfbuzz0b libpangoft2-1.0-0
+# 
+# Para PlantUML, necesitas Java:
+# Ubuntu/Debian: sudo apt-get install default-jre
+#
+# Para Graphviz:
+# Ubuntu/Debian: sudo apt-get install graphviz
